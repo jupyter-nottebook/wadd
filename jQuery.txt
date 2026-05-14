@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GreenLeaf</title>
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+  <script src="https://code.jquery.com/jquery-1.11.3.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+  <style>
+    .hero { background: #EAF3DE; padding: 30px; text-align: center; }
+    .hero h2 { color: #27500A; }
+    .hero p { color: #3B6D11; }
+  </style>
+</head>
+<script>
+$(document).ready(function(){
+
+    $("#sendBtn").click(function(){
+
+        var name = $("#name").val();
+        var email = $("#email").val();
+        var msg = $("#msg").val();
+
+        if(name == "" || email == "" || msg == "")
+        {
+            $("#status").css("color","red");
+            $("#status").text("Please fill all fields");
+        }
+        else
+        {
+            $("#status").css("color","green");
+            $("#status").text("Message sent successfully!");
+
+            alert("Thank you for contacting GreenLeaf");
+        }
+
+    });
+
+});
+</script>
+<body>
+
+  <!-- Home Page -->
+  <div data-role="page" id="home">
+    <div data-role="header" data-theme="b">
+      <h1>GreenLeaf</h1>
+    </div>
+    <div data-role="content">
+      <div class="hero">
+        <h2>Welcome to GreenLeaf</h2>
+        <p>Fresh, organic produce delivered to your door</p>
+        <a href="#services" data-role="button">Explore Services</a>
+      </div>
+      <ul data-role="listview" data-inset="true">
+        <li><a href="#"> Vegetables</a></li>
+        <li><a href="#"> Fruits</a></li>
+        <li><a href="#"> Delivery</a></li>
+        <li><a href="#"> Organic</a></li>
+      </ul>
+    </div>
+    <div data-role="footer">
+      <div data-role="navbar">
+        <ul>
+          <li><a href="#home" class="ui-btn-active">Home</a></li>
+          
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Page -->
+  <div data-role="page" id="contact">
+    <div data-role="header" data-theme="b">
+      <h1>Contact</h1>
+    </div>
+    <div data-role="content">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email">
+      <label for="msg">Message</label>
+      <textarea id="msg" placeholder="Your message..."></textarea>
+      <button id="sendBtn" data-theme="b">Send Message</button>
+      <p id="status"></p>
+    </div>
+    <div data-role="footer">
+      <div data-role="navbar">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#contact" class="ui-btn-active">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

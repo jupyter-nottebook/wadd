@@ -1,0 +1,19 @@
+mkdir gittt
+cd gittt
+git init
+echo Hello World > demo.txt
+git add .
+git commit -m "First commit"
+git remote add origin https://github.com/kbtcoe-stack/gittt.git
+git branch -M main
+git push -u origin main
+
+On Ubuntu:
+
+sudo apt update
+sudo apt install git
+it will ask password — type your Ubuntu password and press Enter.
+
+Check if installed:
+
+git --version
